@@ -34,9 +34,6 @@ export const authAPI = {
   login: (data) => api.post('/api/auth/login', data),
   logout: () => api.post('/api/auth/logout'),
   me: () => api.get('/api/auth/me'),
-  verifyEmail: (data) => api.post('/api/auth/verify-email', data),
-  verifyMobile: (data) => api.post('/api/auth/verify-mobile', data),
-  sendOtp: (data) => api.post('/api/auth/send-otp', data),
   forgotPassword: (data) => api.post('/api/auth/forgot-password', data),
   resetPassword: (data) => api.post('/api/auth/reset-password', data),
 };
@@ -65,10 +62,6 @@ export const orderAPI = {
 export const notificationAPI = {
   list: () => api.get('/api/notifications'),
   markRead: (id) => api.put(`/api/notifications/${id}/read`),
-};
-
-export const dashboardAPI = {
-  stats: () => api.get('/api/dashboard/stats'),
 };
 
 export const healthAPI = {

@@ -1,26 +1,25 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import axios from 'axios';
 import toast from 'react-hot-toast';
 import { Mail, ArrowLeft } from 'lucide-react';
+import { authAPI } from '../services/api';
 
 export default function ForgotPassword() {
-  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
-  const [resetToken, setResetToken] = useState(null);
+  const [sent, setSent] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
 
     try {
-      const response = await axios.post('http://localhost:4000/api/auth/forgot-password', { email });
-      
-      if (response.data.success) {
-        toast.success('Reset link sent to your email');
-        setResetToken(response.data.resetToken);
+      const { data } = await authAPI.forgotPassword({ email });
+
+      if (data.success) {
+        toast.success('If that email exists, reset instructions have been sent.');
+        setSent(true);
       }
     } catch (error) {
       toast.error(error.response?.data?.message || 'Failed to send reset link');
@@ -29,7 +28,7 @@ export default function ForgotPassword() {
     }
   };
 
-  if (resetToken) {
+  if (sent) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center px-4">
         <motion.div
@@ -44,7 +43,7 @@ export default function ForgotPassword() {
               </div>
               <h2 className="text-2xl font-bold text-gray-800 mb-2">Check Your Email</h2>
               <p className="text-gray-600 mb-6">
-                We've sent a password reset link to <span className="font-semibold">{email}</span>
+                If an account exists for <span className="font-semibold">{email}</span>, you will receive reset instructions shortly.
               </p>
               <Link
                 to="/login"
@@ -67,15 +66,13 @@ export default function ForgotPassword() {
         className="w-full max-w-md"
       >
         <div className="bg-white rounded-2xl shadow-2xl p-8">
-          {/* Header */}
           <div className="mb-8">
             <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-2">
               Reset Password
             </div>
-            <p className="text-gray-600">Enter your email address and we'll send you a link to reset your password</p>
+            <p className="text-gray-600">Enter your email address and we will send you a link to reset your password.</p>
           </div>
 
-          {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
@@ -103,7 +100,6 @@ export default function ForgotPassword() {
             </motion.button>
           </form>
 
-          {/* Back Link */}
           <Link
             to="/login"
             className="flex items-center justify-center gap-2 mt-6 text-blue-600 hover:text-blue-800 transition"

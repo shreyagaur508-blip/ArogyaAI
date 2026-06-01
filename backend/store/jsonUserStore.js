@@ -53,6 +53,7 @@ export const jsonUserStore = {
     const users = await readUsers();
     const user = users.find((u) => u.id === id);
     if (!user) return null;
+    // eslint-disable-next-line no-unused-vars
     const { password, ...rest } = user;
     return rest;
   },

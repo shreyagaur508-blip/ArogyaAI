@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Home, Menu, X, ShoppingCart, Activity, FileText, MapPin, BookOpen, Stethoscope, LogOut, User, Settings } from 'lucide-react';
+import { Home, Menu, X, ShoppingCart, Activity, FileText, MapPin, BookOpen, Stethoscope, LogOut, Brain } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useHealth } from '../context/useHealth';
 import { useAuth } from '../context/AuthContext';
@@ -36,7 +36,7 @@ const Navbar = () => {
     { name: 'Hospitals', path: '/hospitals', icon: <MapPin className="w-4 h-4" /> },
     { name: 'Doctors', path: '/doctors', icon: <Stethoscope className="w-4 h-4" /> },
     { name: 'Awareness', path: '/awareness', icon: <BookOpen className="w-4 h-4" /> },
-    { name: 'Wellness AI', path: '/wellness-ai', icon: <Activity className="w-4 h-4" /> }
+    { name: 'Wellness AI', path: '/wellness-ai', icon: <Brain className="w-4 h-4" /> },
   ];
 
   return (
@@ -104,14 +104,6 @@ const Navbar = () => {
                     <p className="font-semibold text-gray-800">{user?.fullName}</p>
                     <p className="text-sm text-gray-600">{user?.email}</p>
                   </div>
-                  <button className="w-full text-left px-4 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-700">
-                    <User size={18} />
-                    <span>My Profile</span>
-                  </button>
-                  <button className="w-full text-left px-4 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-700">
-                    <Settings size={18} />
-                    <span>Settings</span>
-                  </button>
                   <button
                     onClick={handleLogout}
                     className="w-full text-left px-4 py-2 hover:bg-red-50 flex items-center gap-2 text-red-600 border-t"

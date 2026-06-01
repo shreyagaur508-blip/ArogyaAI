@@ -2,6 +2,53 @@
   "cart": [],
   "userRecords": [
     {
+      "id": 1780305380129,
+      "date": "2026-06-01",
+      "type": "AI Diagnosis",
+      "status": "Completed",
+      "doctor": "General Physician",
+      "report": "Symptoms: Fatigue... | Result: Seasonal Influenza (Suspected) (85%)"
+    },
+    {
+      "id": 1779340909356,
+      "date": "2026-05-21",
+      "type": "AI Diagnosis",
+      "status": "Completed",
+      "doctor": "General Physician",
+      "report": "Symptoms: fever\n... | Result: Seasonal Influenza (Suspected) (85%)"
+    },
+    {
+      "id": 1779340802267,
+      "date": "2026-05-21",
+      "type": "AI Diagnosis",
+      "status": "Completed",
+      "doctor": "General Physician",
+      "report": "Symptoms: fever\n... | Result: Seasonal Influenza (Suspected) (85%)"
+    },
+    {
+      "id": 1779340778359,
+      "date": "2026-05-21",
+      "type": "AI Diagnosis",
+      "status": "Completed",
+      "doctor": "Cardiologist",
+      "report": "Symptoms: Body pain and cough cold also\n... | Result: Acute Cardiac Distress (78%)"
+    },
+    {
+      "id": 1779340748918,
+      "date": "2026-05-21",
+      "type": "AI Diagnosis",
+      "status": "Completed",
+      "doctor": "Cardiologist",
+      "report": "Symptoms: Body pain and cough... | Result: Acute Cardiac Distress (78%)"
+    },
+    {
+      "type": "Blood rate",
+      "report": "low blood pressure",
+      "doctor": "Dr. Ashwin",
+      "date": "2026-05-20",
+      "status": "Recent"
+    },
+    {
       "date": "2026-05-10",
       "type": "Blood Test",
       "status": "Completed",

@@ -17,7 +17,7 @@ const getUserContact = async (userId) => {
 };
 
 export const processAppointmentReminders = async () => {
-  let due = [];
+  let due;
 
   if (isMongoConnected()) {
     const start = new Date();

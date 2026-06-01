@@ -7,7 +7,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores(['dist']),
   {
-    files: ['vite.config.js', 'backend/**/*.js'],
+    files: ['vite.config.js', 'backend/**/*.js', 'api/**/*.js'],
     languageOptions: {
       globals: globals.node,
     },

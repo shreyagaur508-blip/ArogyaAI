@@ -13,13 +13,11 @@ import { errorHandler } from './middleware/errorHandler.js';
 import { startReminderScheduler } from './services/appointmentReminder.js';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { getDataDir } from './store/dataPaths.js';
 
 // Load environment variables
 dotenv.config();
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
 const DB_PATH = join(getDataDir(), 'db.json');
 const PORT = process.env.PORT || 4000;
 
@@ -141,6 +139,7 @@ app.get('/api/health-data', async (req, res) => {
     const data = await readDatabase();
     res.json(data);
   } catch (error) {
+    console.error('API Error:', error);
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -151,6 +150,7 @@ app.put('/api/health-data', async (req, res) => {
     await writeDatabase(state);
     res.json(mergeWithDefaults(state));
   } catch (error) {
+    console.error('API Error:', error);
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -160,6 +160,7 @@ app.get('/api/records', async (req, res) => {
     const state = await readDatabase();
     res.json(state.userRecords);
   } catch (error) {
+    console.error('API Error:', error);
     res.status(500).json({ error: 'Server error' });
   }
 });

@@ -119,40 +119,17 @@ const MentalHealthBot = () => {
     }
   }, [messages]);
 
-  const requestAiReply = async (nextMessages) => {
-    const response = await fetch('/api/assistant', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: nextMessages })
-    });
-
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(data.error || 'Assistant is not available right now.');
-    }
-
-    return data.reply;
-  };
-
   const sendMessage = async (message) => {
     const cleanMessage = message.trim();
     if (!cleanMessage || isThinking) return;
-    
-    const newMsg = { text: cleanMessage, isBot: false };
-    const nextMessages = [...messages, newMsg];
-    setMessages(nextMessages);
+
+    setMessages((prev) => [...prev, { text: cleanMessage, isBot: false }]);
     setInput('');
     setIsThinking(true);
 
-    try {
-      const reply = await requestAiReply(nextMessages);
-      setMessages(prev => [...prev, { text: reply, isBot: true }]);
-    } catch (error) {
-      console.warn(error.message);
-      setMessages(prev => [...prev, { text: getAssistantReply(cleanMessage), isBot: true }]);
-    } finally {
-      setIsThinking(false);
-    }
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    setMessages((prev) => [...prev, { text: getAssistantReply(cleanMessage), isBot: true }]);
+    setIsThinking(false);
   };
 
   return (

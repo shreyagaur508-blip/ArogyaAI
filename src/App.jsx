@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { HealthProvider } from './context/HealthContext';
 import { AuthProvider } from './context/AuthContext';
@@ -9,10 +10,10 @@ import HealthRecords from './pages/HealthRecords';
 import DiseaseTracker from './pages/DiseaseTracker';
 import HospitalFinder from './pages/HospitalFinder';
 import AwarenessHub from './pages/AwarenessHub';
-import WellnessAI from './pages/WellnessAI';
 import DoctorsDirectory from './pages/DoctorsDirectory';
+
+const WellnessAI = lazy(() => import('./pages/WellnessAI'));
 import MentalHealthBot from './components/MentalHealthBot';
-import InstallPrompt from './components/InstallPrompt';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
@@ -47,11 +48,17 @@ function App() {
                           <Route path="/hospitals" element={<HospitalFinder />} />
                           <Route path="/doctors" element={<DoctorsDirectory />} />
                           <Route path="/awareness" element={<AwarenessHub />} />
-                          <Route path="/wellness-ai" element={<WellnessAI />} />
+                          <Route
+                            path="/wellness-ai"
+                            element={
+                              <Suspense fallback={<div className="pt-32 text-center text-slate-500">Loading Wellness AI…</div>}>
+                                <WellnessAI />
+                              </Suspense>
+                            }
+                          />
                         </Routes>
                       </main>
                       <MentalHealthBot />
-                      <InstallPrompt />
                     </div>
                   </ProtectedRoute>
                 }

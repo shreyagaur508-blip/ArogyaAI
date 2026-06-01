@@ -48,11 +48,11 @@ const services = [
     path: "/doctors"
   },
   {
-    title: "Mental Health Support",
-    description: "AI chatbot for emotional guidance and wellness exercises.",
+    title: "Wellness AI Scanner",
+    description: "Multimodal face + voice stress and emotion detection with personalized tips.",
     icon: <Brain className="w-6 h-6" />,
     color: "#ec4899",
-    path: "/" // Chatbot is a global component
+    path: "/wellness-ai"
   },
   {
     title: "Public Health Awareness",

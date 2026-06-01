@@ -17,7 +17,7 @@ export const protect = (req, res, next) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET || 'emergency_boot_dev_secret');
     req.user = decoded;
     next();
-  } catch (error) {
+  } catch {
     return res.status(401).json({ message: 'Not authorized to access this route' });
   }
 };
